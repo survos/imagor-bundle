@@ -35,6 +35,7 @@ final class ImagorUrlBuilderTest extends TestCase
             return new MockResponse(json_encode(['width' => 100, 'height' => 200, 'ocr' => $ocr], JSON_THROW_ON_ERROR));
         });
         self::assertSame($ocr, $this->builder($http)->meta('s3://museado/page.jpg', ['thumbhash', 'ocr'])->ocr);
+        self::assertSame($ocr, \Survos\ImagorBundle\Dto\ImagorMeta::fromArray(['annotations' => ['ocr' => $ocr]])->ocr);
         self::assertNull(\Survos\ImagorBundle\Dto\ImagorMeta::fromArray(['width' => 100])->ocr);
     }
 

@@ -38,6 +38,9 @@ final readonly class ImagorMeta
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
+        // imagor 1.11's annotator hook reports under annotations.ocr; our older builds used a top-level ocr.
+        $ocr = $data['annotations']['ocr'] ?? $data['ocr'] ?? null;
+
         return new self(
             format: (string) ($data['format'] ?? ''),
             contentType: (string) ($data['content_type'] ?? ''),
@@ -51,7 +54,7 @@ final readonly class ImagorMeta
             blurhash: $data['blurhash'] ?? null,
             averageColor: $data['average_color'] ?? null,
             detectedRegions: $data['detected_regions'] ?? [],
-            ocr: is_array($data['ocr'] ?? null) ? $data['ocr'] : null,
+            ocr: is_array($ocr) ? $ocr : null,
         );
     }
 
